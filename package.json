@@ -1,0 +1,30 @@
+{
+  "name": "procu-stateapprovals",
+  "private": true,
+  "description": "備品購入申請アプリ Procu — React + Express + SQLite",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "init-db": "npm run init-db --prefix backend",
+    "init-db:force": "npm run init-db:force --prefix backend",
+    "dev:api": "npm run dev --prefix backend",
+    "dev:web": "npm run dev --prefix frontend",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev:api\" \"npm run dev:web\"",
+    "build": "npm run build --prefix frontend",
+    "start:api": "npm run start --prefix backend",
+    "test": "npm run test --prefix backend",
+    "test:all": "npm run test --prefix backend && npm run test --prefix frontend",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install --with-deps chromium",
+    "test:e2e:ui": "playwright test --ui",
+    "test:full": "npm run test:all && npm run test:e2e",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down -v"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "concurrently": "^9.1.2"
+  }
+}

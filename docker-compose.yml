@@ -1,0 +1,43 @@
+# Procu — 備品購入申請アプリ（採点者向け Docker 起動）
+# Usage:
+#   cp backend/.env.example backend/.env
+#   docker compose up --build
+#   → http://localhost:5173  (フロント)  http://localhost:5000/health  (API)
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      JWT_SECRET: docker-dev-secret-change-in-production
+      CORS_ORIGIN: http://localhost:5173
+      DB_STORAGE: /data/database.sqlite
+      DB_ALTER: "false"
+    volumes:
+      - procu-db:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_PROXY_TARGET: http://api:5000
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  procu-db:

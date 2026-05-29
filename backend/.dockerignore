@@ -1,0 +1,7 @@
+node_modules
+database.sqlite
+database.sqlite-journal
+.env
+*.log
+coverage
+tests
